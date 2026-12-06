@@ -55,8 +55,11 @@
         </Style.Triggers>
     </Style>
 
+    <!-- Compact rows: with every optional item on, Playnite's menu has 18 buttons. At the default 62 px row the last
+         four sat below the screen edge, and focus walked through them before wrapping. -->
     <Style x:Key="MainMenuButton" BasedOn="{StaticResource {x:Type ButtonEx}}" TargetType="ButtonEx">
-        <Setter Property="Margin" Value="0,2,0,2" />
+        <Setter Property="Margin" Value="0,1,0,1" />
+        <Setter Property="MinHeight" Value="44" />
         <Setter Property="Padding" Value="18,0,18,0" />
         <Setter Property="HorizontalAlignment" Value="Stretch" />
         <Setter Property="HorizontalContentAlignment" Value="Left" />
@@ -64,7 +67,7 @@
 
     <DataTemplate x:Key="MainMenuHeaderTemplate">
         <TextBlock Text="Menu" FontSize="34" FontWeight="SemiBold" Style="{DynamicResource TextBlockBaseStyle}"
-                   Margin="18,26,40,18" />
+                   Margin="18,12,40,8" />
     </DataTemplate>
 
     <DataTemplate x:Key="MainMenuSettingsButtonTemplate">
@@ -158,19 +161,27 @@
     
     <DataTemplate x:Key="MainMenuPatreonButtonTemplate">
         <StackPanel Orientation="Horizontal">
-            <TextBlock Text="{DynamicResource LOCMenuPatreonSupport}" VerticalAlignment="Center" />
+            <TextBlock Text="&#xE006;" FontFamily="{DynamicResource FontIcons}" FontSize="21"
+                       VerticalAlignment="Center" HorizontalAlignment="Center" Margin="0,1,16,0"/>
+            <!-- shortcut: English only (Playnite has no "Support Playnite on …" string); use LOCMenuPatreonSupport if translations matter -->
+            <TextBlock Text="Support Playnite on Patreon" VerticalAlignment="Center" />
         </StackPanel>
     </DataTemplate>
 
     <DataTemplate x:Key="MainMenuKofiButtonTemplate">
         <StackPanel Orientation="Horizontal">
-            <TextBlock Text="{DynamicResource LOCMenuKofiSupport}" VerticalAlignment="Center" />
+            <TextBlock Text="&#xEC32;" FontFamily="{DynamicResource FontIcons}" FontSize="21"
+                       VerticalAlignment="Center" HorizontalAlignment="Center" Margin="0,1,16,0"/>
+            <TextBlock Text="Support Playnite on Ko-fi" VerticalAlignment="Center" />
         </StackPanel>
     </DataTemplate>
 
     <DataTemplate x:Key="MainMenuMinimizeButtonTemplate">
         <StackPanel Orientation="Horizontal">
-            <TextBlock Text="{DynamicResource LOCMinimize}" VerticalAlignment="Center" />
+            <TextBlock Text="&#xE921;" FontFamily="{DynamicResource FontIcons}" FontSize="21"
+                       VerticalAlignment="Center" HorizontalAlignment="Center" Margin="0,1,16,0"/>
+            <!-- shortcut: English only, like the Support labels; use LOCMinimize if translations matter -->
+            <TextBlock Text="Minimize Playnite" VerticalAlignment="Center" />
         </StackPanel>
     </DataTemplate>
 

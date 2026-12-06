@@ -1,5 +1,13 @@
 AddonId: 'CalmHero_a1af5af7-dcb8-4ffe-9f19-19ba154b7b46'
 Packages:
+  - Version: 1.2.0
+    RequiredApiVersion: 2.9.0
+    ReleaseDate: 2026-12-06
+    PackageUrl: https://github.com/azhimn/calm-hero/releases/download/v1.2.0/CalmHero_a1af5af7-dcb8-4ffe-9f19-19ba154b7b46_1_2_0.pthm
+    Changelog:
+      - Main menu fits on screen with every item turned on, so Up/Down wrap at the ends in one press
+      - Icons on the Patreon, Ko-fi and Minimize buttons; labels now say "Support Playnite on …" and "Minimize Playnite" (English only)
+      - Top tabs show a focus highlight when reached with the d-pad
   - Version: 1.1.1
     RequiredApiVersion: 2.9.0
     ReleaseDate: 2026-11-25

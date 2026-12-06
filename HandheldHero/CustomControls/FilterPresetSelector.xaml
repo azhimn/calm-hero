@@ -36,6 +36,7 @@
                             </DoubleAnimation>
                         </Storyboard>
                     </ControlTemplate.Resources>
+                    <Grid>
                     <Border x:Name="TabBorder" Margin="2,0" Padding="22,10,22,14" CornerRadius="999"
                             Background="Transparent">
                         <Grid>
@@ -56,6 +57,11 @@
                             </Border>
                         </Grid>
                     </Border>
+                    <!-- d-pad focus: same fill + optional ring as menu buttons (Button.xaml) -->
+                    <Border x:Name="FocusRing" Margin="-1,-3" CornerRadius="999" Visibility="Hidden" IsHitTestVisible="False"
+                            BorderThickness="{DynamicResource SelectionRingThickness}"
+                            BorderBrush="{DynamicResource SelectionRingBrush}" />
+                    </Grid>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsChecked" Value="True">
                             <Setter TargetName="TextContent" Property="Foreground" Value="{DynamicResource TextBrush}" />
@@ -67,6 +73,11 @@
                                 <StopStoryboard BeginStoryboardName="LineInAnim" />
                                 <BeginStoryboard Storyboard="{StaticResource LineOut}" />
                             </Trigger.ExitActions>
+                        </Trigger>
+                        <Trigger Property="IsKeyboardFocused" Value="True">
+                            <Setter TargetName="TextContent" Property="Foreground" Value="{DynamicResource TextBrush}" />
+                            <Setter TargetName="TabBorder" Property="Background" Value="{DynamicResource FocusFillBrush}" />
+                            <Setter TargetName="FocusRing" Property="Visibility" Value="Visible" />
                         </Trigger>
                         <Trigger Property="IsMouseOver" Value="True">
                             <Setter TargetName="TextContent" Property="Foreground" Value="{DynamicResource TextBrush}" />
